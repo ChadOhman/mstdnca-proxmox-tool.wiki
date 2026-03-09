@@ -2,7 +2,15 @@
 
 The tool provides internal REST API endpoints under the `/api` prefix. These are primarily used by the web UI via HTMX and JavaScript, but can be called directly.
 
-All API endpoints require authentication (session cookie or Cloudflare Access JWT).
+## Authentication
+
+All API endpoints require authentication. There is no standalone API key mechanism — requests must include one of:
+
+- **Session cookie** — Obtained by logging in via the web UI (`/login`)
+- **Cloudflare Access JWT** — `CF_Authorization` cookie set by Cloudflare Zero Trust
+- **Local network bypass** — Requests from trusted subnets are auto-authenticated (see [Authentication](Authentication))
+
+Unauthenticated requests are redirected to the login page (HTML endpoints) or receive a `401` / `302` response (JSON endpoints). Additionally, each endpoint enforces its own permission requirements as noted below.
 
 ## Scanning
 
@@ -275,4 +283,4 @@ Simple health check endpoint that verifies database connectivity.
 GET /metrics
 ```
 
-Prometheus text exposition format metrics endpoint. See [Prometheus](Prometheus) for details.
+Prometheus text exposition format metrics endpoint. See [[Prometheus]] for details.
