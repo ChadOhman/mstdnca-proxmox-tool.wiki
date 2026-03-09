@@ -92,10 +92,10 @@ Once deployed, open `http://<CT-IP>:5000` in your browser.
 
 ## Next Steps
 
-1. **[[Configuration]]** — Add Proxmox hosts, credentials, and configure scanning
-2. **[[Authentication]]** — Set up Cloudflare Zero Trust or local network bypass
-3. **[[User Management|User-Management]]** — Create additional users and configure roles
+1. **[Configuration](Configuration)** — Add Proxmox hosts, credentials, and configure scanning
+2. **[Authentication](Authentication)** — Set up Cloudflare Zero Trust or local network bypass
+3. **[User Management](User-Management)** — Create additional users and configure roles
 
 ## Updating
 
-See [[Deployment#self-updating]] for instructions on updating to the latest version.
+See [Deployment — Self-Updating](Deployment#self-updating) for instructions on updating to the latest version.

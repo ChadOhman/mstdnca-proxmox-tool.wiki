@@ -72,13 +72,13 @@ Terminal sessions support real-time collaboration where multiple users can view 
 
 ### Session Lifecycle
 
-- Sessions are tracked in-process (requires single-worker deployment — see [[Architecture]])
+- Sessions are tracked in-process (requires single-worker deployment — see [Architecture](Architecture))
 - When the session owner disconnects, the session is removed from the registry
 - All followers are disconnected when the session ends
 
 ## Snapshot Gating
 
-If snapshot gating is enabled (see [[Guests#snapshot-gating]]), non-admin users may be prompted to create a snapshot before connecting via SSH. This provides a safety net in case terminal commands cause issues.
+If snapshot gating is enabled (see [Guests — Snapshot Gating](Guests#snapshot-gating)), non-admin users may be prompted to create a snapshot before connecting via SSH. This provides a safety net in case terminal commands cause issues.
 
 ## Audit Logging
 

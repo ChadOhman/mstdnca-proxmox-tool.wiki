@@ -170,7 +170,7 @@ All upgrade modules use shared utilities from `apps/utils.py`:
 
 ## Discord Notifications
 
-When configured (see [[Configuration#discord-notifications]]), upgrade events send Discord notifications:
+When configured (see [Configuration — Discord Notifications](Configuration#discord-notifications)), upgrade events send Discord notifications:
 
 - **Upgrade Started** — Notification when an upgrade begins
 - **Upgrade Result** — Notification on completion with success/failure status and details

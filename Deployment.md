@@ -2,7 +2,7 @@
 
 ## Production Setup
 
-The [[Installation]] script (`setup.sh`) creates a production-ready deployment automatically. This page covers the details for manual configuration or troubleshooting.
+The [Installation](Installation) script (`setup.sh`) creates a production-ready deployment automatically. This page covers the details for manual configuration or troubleshooting.
 
 ## Systemd Service
 
@@ -41,7 +41,7 @@ journalctl -u lambnet-update-manager --since "1 hour ago"
 
 ### Critical: Single Worker
 
-The `--workers 1` setting is mandatory. See [[Architecture#single-worker-constraint]] for details. Never increase the worker count.
+The `--workers 1` setting is mandatory. See [Architecture](Architecture#single-worker-constraint) for details. Never increase the worker count.
 
 ## File Layout
 
@@ -186,7 +186,7 @@ ingress:
 5. `cloudflared service install`
 6. `systemctl start cloudflared`
 
-Then configure Cloudflare Access in the Zero Trust dashboard. See [[Authentication#cloudflare-access-middle-priority]] for details.
+Then configure Cloudflare Access in the Zero Trust dashboard. See [Authentication](Authentication#cloudflare-access-middle-priority) for details.
 
 ## Backup Strategy
 

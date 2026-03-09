@@ -275,4 +275,4 @@ Simple health check endpoint that verifies database connectivity.
 GET /metrics
 ```
 
-Prometheus text exposition format metrics endpoint. See [[Prometheus]] for details.
+Prometheus text exposition format metrics endpoint. See [Prometheus](Prometheus) for details.

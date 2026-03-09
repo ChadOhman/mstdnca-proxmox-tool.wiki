@@ -12,7 +12,7 @@ Hosts are your Proxmox VE and Proxmox Backup Server nodes. The tool connects to 
 ## Adding a Host
 
 1. Navigate to **Hosts > Add Host**
-2. Fill in the connection details (see [[Configuration#adding-proxmox-hosts]])
+2. Fill in the connection details (see [Configuration](Configuration#adding-proxmox-hosts))
 3. Click **Test Connection** to verify API access
 4. Save the host
 5. Click **Discover Guests** to import all VMs and CTs
@@ -64,7 +64,7 @@ Click **Discover All** on the hosts list page to discover guests from all connec
 
 ### Automatic Discovery
 
-A background job runs discovery at a configurable interval (default: 4 hours). See [[Configuration#scan-settings]].
+A background job runs discovery at a configurable interval (default: 4 hours). See [Configuration](Configuration#scan-settings).
 
 ## Host APT Updates
 
@@ -89,4 +89,4 @@ To use host-level APT operations, assign an SSH credential to the host:
 1. On the host detail page, select an SSH credential from the dropdown
 2. The credential must have access to the host (typically `root` with a password or SSH key)
 
-See [[Configuration#credentials]] for credential setup.
+See [Configuration — Credentials](Configuration#credentials) for credential setup.

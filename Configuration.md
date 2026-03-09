@@ -1,6 +1,6 @@
 # Configuration
 
-After [[Installation]], configure the tool through the web UI. Most settings are under **Settings** (super admin only).
+After [Installation](Installation), configure the tool through the web UI. Most settings are under **Settings** (super admin only).
 
 ## Adding Proxmox Hosts
 
@@ -140,7 +140,7 @@ Under **Settings > UniFi Controller**, connect to your Ubiquiti UniFi network co
 
 Upload a MaxMind GeoLite2-City database (`.mmdb` file) under Settings to enable country/city enrichment for firewall traffic logs.
 
-See [[UniFi Integration|UniFi-Integration]] for full details.
+See [UniFi Integration](UniFi-Integration) for full details.
 
 ## Backup Defaults
 
@@ -173,4 +173,4 @@ These environment variables can be set in the systemd service file or shell envi
 | `FLASK_DEBUG` | `0` | Enable debug mode (0 or 1) |
 | `SESSION_COOKIE_SECURE` | `1` | Require HTTPS for session cookies (set to `0` for HTTP) |
 | `SCAN_INTERVAL_HOURS` | `6` | Default scan interval in hours |
-| `WEB_CONCURRENCY` | `1` | Number of gunicorn workers (**must be 1**, see [[Architecture]]) |
+| `WEB_CONCURRENCY` | `1` | Number of gunicorn workers (**must be 1**, see [Architecture](Architecture)) |

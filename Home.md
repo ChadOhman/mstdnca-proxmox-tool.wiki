@@ -45,28 +45,28 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ChadOhman/mstdnca-proxmo
   --ip dhcp
 ```
 
-See [[Installation]] for detailed setup instructions.
+See [Installation](Installation) for detailed setup instructions.
 
 ## Documentation
 
 | Page | Description |
 |------|-------------|
-| [[Installation]] | Automated and manual setup, first login |
-| [[Configuration]] | Proxmox hosts, credentials, scans, notifications, UniFi |
-| [[Authentication]] | Login, Cloudflare Zero Trust, local network bypass |
-| [[User Management|User-Management]] | Roles, permissions, tags, access control |
-| [[Guests]] | VM/CT management, scanning, updates, snapshots, backups |
-| [[Hosts]] | Proxmox host management, discovery, host updates |
-| [[SSH Terminal|SSH-Terminal]] | Web terminal, session sharing, collaboration |
-| [[Services]] | Service monitoring, PostgreSQL, Redis, Sidekiq management |
-| [[Application Upgrades|Application-Upgrades]] | Mastodon, Ghost, PeerTube, Elk, Jitsi upgrades |
-| [[UniFi Integration|UniFi-Integration]] | Network devices, clients, traffic logs, GeoIP |
-| [[Prometheus]] | Metrics endpoint, exporter management |
-| [[API Reference|API-Reference]] | REST API endpoints |
-| [[Architecture]] | System design, database, background jobs |
-| [[Development]] | Testing, linting, CI, code patterns |
-| [[Deployment]] | Production setup, systemd, reverse proxy, self-updating |
-| [[Troubleshooting]] | Common issues and diagnostic commands |
+| [Installation](Installation) | Automated and manual setup, first login |
+| [Configuration](Configuration) | Proxmox hosts, credentials, scans, notifications, UniFi |
+| [Authentication](Authentication) | Login, Cloudflare Zero Trust, local network bypass |
+| [User Management](User-Management) | Roles, permissions, tags, access control |
+| [Guests](Guests) | VM/CT management, scanning, updates, snapshots, backups |
+| [Hosts](Hosts) | Proxmox host management, discovery, host updates |
+| [SSH Terminal](SSH-Terminal) | Web terminal, session sharing, collaboration |
+| [Services](Services) | Service monitoring, PostgreSQL, Redis, Sidekiq management |
+| [Application Upgrades](Application-Upgrades) | Mastodon, Ghost, PeerTube, Elk, Jitsi upgrades |
+| [UniFi Integration](UniFi-Integration) | Network devices, clients, traffic logs, GeoIP |
+| [Prometheus](Prometheus) | Metrics endpoint, exporter management |
+| [API Reference](API-Reference) | REST API endpoints |
+| [Architecture](Architecture) | System design, database, background jobs |
+| [Development](Development) | Testing, linting, CI, code patterns |
+| [Deployment](Deployment) | Production setup, systemd, reverse proxy, self-updating |
+| [Troubleshooting](Troubleshooting) | Common issues and diagnostic commands |
 
 ## License
 

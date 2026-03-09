@@ -94,7 +94,7 @@ Running update jobs can be cancelled from the guest detail page or the tasks lis
 
 ### Auto-Updates
 
-1. Assign a [[Configuration#maintenance-windows|maintenance window]] to the guest
+1. Assign a [Configuration#maintenance-windows](maintenance window) to the guest
 2. Enable **Auto-Update** on the guest
 3. The scheduler will apply updates during the assigned window
 

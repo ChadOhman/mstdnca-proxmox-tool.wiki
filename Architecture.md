@@ -123,7 +123,7 @@ Authentication is checked on every request via `@app.before_request`:
 4. **Session** — Check Flask-Login session for authenticated user
 5. **Login page** — Allow unauthenticated access to login routes
 
-See [[Authentication]] for full details.
+See [Authentication](Authentication) for full details.
 
 ## Background Jobs
 
