@@ -14,6 +14,8 @@ All upgrade operations require the `can_update` permission.
 | **Elk** | Mastodon web client |
 | **[[Jitsi Meet]]** | Video conferencing (install, upgrade, Cloudflare Zero Trust, Secure Domain) |
 | **[[Jibri]]** | Recording & RTMP streaming for Jitsi Meet conferences |
+| **[[Prometheus App|Prometheus-App]]** | Prometheus monitoring server install and management |
+| **[[Unpoller]]** | UniFi Prometheus exporter |
 
 ## Common Workflow
 
@@ -37,6 +39,8 @@ Before upgrading, the tool can create a Proxmox snapshot or backup of the applic
 Each application can be configured to upgrade automatically when a new release is detected. The background scheduler checks for new releases periodically and triggers the upgrade sequence if enabled.
 
 ## Mastodon (glitch-soc)
+
+See the dedicated **[[Mastodon]]** page for full documentation.
 
 Navigate to **Mastodon** to configure and upgrade your Mastodon instance.
 
@@ -78,6 +82,8 @@ Click **Detect Versions** to automatically detect the currently installed Mastod
 
 ## Ghost
 
+See the dedicated **[[Ghost]]** page for full documentation.
+
 Navigate to **Ghost** to manage your Ghost CMS instance.
 
 ### Configuration
@@ -100,6 +106,8 @@ Navigate to **Ghost** to manage your Ghost CMS instance.
 
 ## PeerTube
 
+See the dedicated **[[PeerTube]]** page for full documentation.
+
 Navigate to **PeerTube** to manage your PeerTube instance.
 
 ### Configuration
@@ -120,6 +128,8 @@ Navigate to **PeerTube** to manage your PeerTube instance.
 - **Fresh Install** — Install PeerTube from scratch on a prepared guest
 
 ## Elk
+
+See the dedicated **[[Elk]]** page for full documentation.
 
 Navigate to **Elk** to manage the Elk Mastodon web client.
 

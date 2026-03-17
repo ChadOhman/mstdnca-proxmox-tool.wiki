@@ -117,6 +117,32 @@ For guests running Sidekiq (Mastodon job processor):
 | **Delete individual jobs** | Remove specific jobs from dead or retry queues |
 | **Retry individual jobs** | Re-enqueue specific failed jobs |
 
+
+## Jitsi Meet Services
+
+For guests running Jitsi Meet, the tool monitors the full service stack:
+
+| Service | Description |
+|---------|-------------|
+| **jitsi-videobridge2** | WebRTC media bridge handling audio/video relay (port 10000/udp) |
+| **jicofo** | Conference Focus component for conference orchestration |
+| **prosody** | XMPP server for signaling, authentication, and presence |
+| **coturn** | TURN/TURNS relay for media when direct UDP is blocked (ports 3478, 5349) |
+| **nginx** | Web server serving the Jitsi Meet web client (ports 80, 443) |
+
+See [[Jitsi Meet]] for configuration and management details.
+
+## Jibri Services
+
+For guests running Jibri (recording/streaming):
+
+| Service | Description |
+|---------|-------------|
+| **jibri** | Recording and streaming service with health API on port 2222 |
+
+Jibri status is checked via the health API at `http://localhost:2222/jibri/api/v1.0/health`, reporting `IDLE`, `BUSY`, or unhealthy states.
+
+See [[Jibri]] for full documentation.
 ## LibreTranslate Management
 
 For guests running LibreTranslate:

@@ -63,6 +63,12 @@ See [Installation](Installation) for detailed setup instructions.
 | [Application Upgrades](Application-Upgrades) | Mastodon, Ghost, PeerTube, Elk, Jitsi upgrades |
 | [Jitsi Meet](Jitsi-Meet) | Jitsi install, upgrade, Cloudflare Zero Trust, Secure Domain |
 | [Jibri](Jibri) | Recording & RTMP streaming for Jitsi Meet |
+| [Mastodon](Mastodon) | Mastodon (glitch-soc) upgrade automation |
+| [Ghost](Ghost) | Ghost CMS upgrade automation |
+| [PeerTube](PeerTube) | PeerTube install and upgrade automation |
+| [Elk](Elk) | Elk Mastodon web client management |
+| [Prometheus App](Prometheus-App) | Prometheus install, upgrade, scrape config |
+| [Unpoller](Unpoller) | UniFi Prometheus exporter management |
 | [UniFi Integration](UniFi-Integration) | Network devices, clients, traffic logs, GeoIP |
 | [Prometheus](Prometheus) | Metrics endpoint, exporter management |
 | [API Reference](API-Reference) | REST API endpoints |
