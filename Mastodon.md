@@ -85,5 +85,12 @@ If the git repo has merge conflicts, the upgrade aborts before any changes are m
 ### git stash/pop
 Local customizations (patches, theme changes) are preserved across upgrades via git stash.
 
+### Services Managed
+
+The upgrade restarts these Mastodon services:
+- `mastodon-web.service` (Puma web server, port 3000)
+- `mastodon-sidekiq*.service` (background job processors)
+- `mastodon-streaming.service` (WebSocket streaming API)
+
 ### Environment Compliance
 Before taking any snapshots or making changes, the tool checks that Ruby and Node.js versions on the server meet the requirements of the target Mastodon version. This prevents failed upgrades due to runtime version mismatches.

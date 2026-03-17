@@ -25,6 +25,13 @@ All operations require the `can_update` permission.
 4. **Start Ghost** -- `ghost start`
 5. **Verify** -- Confirm Ghost service is running and healthy
 
+### Automatic Remediation
+
+Before running the upgrade, the tool automatically:
+- **Fixes file permissions** -- Ensures directory/file ownership and modes are correct (Ghost CLI is strict about permissions)
+- **Updates Ghost CLI** -- Runs `npm install -g ghost-cli@latest` to prevent non-TTY prompt issues
+- **Configures sudoers** -- Writes a NOPASSWD sudoers entry for `systemctl` commands so Ghost CLI can restart the service without interactive prompts
+
 ## Pre-flight Checks
 
 - Ghost guest configured with valid IP

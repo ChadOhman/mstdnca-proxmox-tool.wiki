@@ -26,13 +26,26 @@ All operations require the `can_update` permission.
 
 ### Fresh Install
 
-Install PeerTube from scratch on a prepared guest. The installer handles downloading the release archive, setting up the directory structure, configuring the systemd service, and database initialization.
+Install PeerTube from scratch on a prepared guest:
+
+1. **System packages** -- Installs curl, ffmpeg, python3, unzip, redis-server
+2. **Node.js** -- Installs via NodeSource if missing (version 18.x)
+3. **Yarn** -- Installs if missing
+4. **PostgreSQL setup** -- On the DB guest: creates user, database, and extensions (`pg_trgm`, `unaccent`)
+5. **System user** -- Creates `peertube` user with no login shell
+6. **Directory structure** -- Creates `/var/www/peertube/{versions,storage,config}`
+7. **Download & extract** -- Latest release ZIP from GitHub into versioned directory
+8. **Dependencies** -- `npm install --legacy-peer-deps`
+9. **Configuration** -- Generates `production.yaml` with database, Redis, storage, and webserver settings
+10. **TCP tuning** -- Applies kernel parameters optimized for video streaming
+11. **Systemd service** -- Creates and enables `peertube.service`
+12. **Start & verify** -- Starts PeerTube and confirms service is running
 
 ### Upgrade
 
 1. **Protection** -- Snapshot or backup the PeerTube and DB guests
 2. **Download new version** -- Fetches the release archive from GitHub
-3. **Extract and link** -- Extracts to versioned directory, updates symlinks
+3. **Extract and link** -- Extracts to versioned directory, updates `peertube-latest` symlink
 4. **Install dependencies** -- `yarn install --production`
 5. **Restart PeerTube** -- Restarts the systemd service
 6. **Verify** -- Confirms service is running

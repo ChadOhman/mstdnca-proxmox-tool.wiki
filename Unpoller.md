@@ -50,6 +50,13 @@ Unpoller reads UniFi controller credentials from the tool's UniFi configuration 
 
 When installed, Unpoller is automatically added as a scrape target in the Prometheus configuration. Metrics are available at `http://{guest_ip}:{port}/metrics`.
 
+### Reconfigure
+
+Update UniFi controller credentials without reinstalling:
+1. Regenerates `/etc/unpoller/up.conf` with updated credentials
+2. Secures config permissions (`chmod 640`, `chown root:unpoller`)
+3. Restarts the Unpoller service
+
 ## Pre-flight Checks
 
 - Unpoller guest configured with valid IP

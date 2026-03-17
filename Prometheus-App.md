@@ -26,13 +26,14 @@ All operations require the `can_update` permission.
 ### Fresh Install
 
 Installs Prometheus from the official GitHub release binaries:
-1. Downloads the latest release archive
-2. Extracts binaries to `/usr/local/bin/`
-3. Creates the `prometheus` system user
-4. Sets up data directory at `/var/lib/prometheus/`
-5. Writes initial `prometheus.yml` configuration
-6. Creates and enables the systemd service
-7. Configures firewall (port 9090)
+1. Detects system architecture (amd64 or arm64)
+2. Downloads the matching release archive from GitHub
+3. Extracts binaries to `/usr/local/bin/`
+4. Creates the `prometheus` system user
+5. Sets up data directory at `/var/lib/prometheus/`
+6. Writes initial `prometheus.yml` configuration
+7. Creates and enables the systemd service
+8. Configures firewall (port 9090)
 
 ### Upgrade
 
