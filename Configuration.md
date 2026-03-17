@@ -142,6 +142,16 @@ Upload a MaxMind GeoLite2-City database (`.mmdb` file) under Settings to enable 
 
 See [UniFi Integration](UniFi-Integration) for full details.
 
+
+## Application Settings
+
+Each managed application (Mastodon, Ghost, PeerTube, Elk, Jitsi, Jibri, Prometheus, Unpoller) stores its configuration as key-value pairs in the Settings table. These are managed through each application's dedicated page under **Applications**, not from the global Settings page.
+
+For details on configuring each application, see:
+- [[Application Upgrades]] -- Mastodon, Ghost, PeerTube, Elk overview
+- [[Jitsi Meet]] -- Full Jitsi Meet configuration, Cloudflare Zero Trust, Secure Domain
+- [[Jibri]] -- Jibri recording/streaming setup, SMB storage, RTMP configuration
+
 ## Backup Defaults
 
 Under **Settings > Backup Defaults**, configure default backup settings that apply when creating backups for guests.

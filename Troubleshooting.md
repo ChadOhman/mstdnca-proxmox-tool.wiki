@@ -123,6 +123,40 @@ If you see multiple worker processes, update the systemd service to use `--worke
 - Use tag filtering to reduce the number of guests displayed
 - Check Proxmox API responsiveness directly
 
+
+### Jitsi Services Not Starting After Upgrade
+
+**Symptom:** One or more Jitsi services (JVB, Jicofo, Prosody) fail to start after upgrade.
+
+**Steps:**
+1. Check individual service logs:
+   ```bash
+   journalctl -u jitsi-videobridge2 -n 30
+   journalctl -u jicofo -n 30
+   journalctl -u prosody -n 30
+   ```
+2. Common causes:
+   - **Lua version conflict:** Prosody 13.x requires Lua 5.2+. If lua5.1 is installed, remove it: `apt remove lua5.1 liblua5.1-0`
+   - **Config syntax error:** Check Prosody config with `prosodyctl check config`
+   - **Port conflict:** JVB needs port 10000/udp, coturn needs 5349/tcp
+3. **Revert:** If the tool took a snapshot/backup before upgrading, revert via Proxmox
+
+### Jibri Recording Fails
+
+**Symptom:** Recording or streaming won't start from the Jibri management page.
+
+**Steps:**
+1. **Check Jibri is idle:** The status badge on the Jibri page should show "Idle" (green)
+2. **Check service status:** SSH to the Jibri VM and run `systemctl status jibri`
+3. **Check XMPP connection:** Verify Jibri can reach the Jitsi server on port 5222:
+   ```bash
+   nc -zv <jitsi-server-ip> 5222
+   ```
+4. **Check kernel module:** Verify `snd-aloop` is loaded: `lsmod | grep snd_aloop`
+5. **Check Chrome:** Run `google-chrome --version` to verify Chrome is installed
+6. **Check logs:** `journalctl -u jibri -f` for detailed error output
+7. **Jitsi server configured?** Ensure you ran "Configure Jitsi Server" from the Jibri page after installation
+
 ## Diagnostic Commands
 
 ### Service Status

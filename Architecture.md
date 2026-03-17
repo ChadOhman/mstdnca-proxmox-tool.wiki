@@ -37,7 +37,7 @@ Background Services (APScheduler)
 1. Load configuration from `config.py` and environment variables
 2. Initialize SQLAlchemy database and run schema migrations
 3. Configure Flask-Login with user loader
-4. Register 20 Flask blueprints with URL prefixes
+4. Register 21+ Flask blueprints with URL prefixes
 5. Start APScheduler background jobs
 6. Set up authentication middleware (Cloudflare Access + local network bypass)
 7. Configure CSRF origin checking

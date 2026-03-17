@@ -48,7 +48,7 @@ gunicorn --worker-class gevent --bind 0.0.0.0:5000 --workers 1 --timeout 120 "ap
 make test
 ```
 
-This runs all 814+ tests with coverage reporting. The suite uses in-memory SQLite and completes in under a minute.
+This runs all 1200+ tests with coverage reporting. The suite uses in-memory SQLite and completes in under a minute.
 
 ### Single Test File
 
@@ -146,6 +146,7 @@ GitHub Actions CI (`.github/workflows/ci.yml`) runs on every push and PR:
 |-------|---------|
 | pytest | Full test suite with `--cov --cov-fail-under=40` |
 | html-validate | Static template accessibility linting |
+| security | Bandit static analysis + pip-audit dependency scan |
 | shellcheck | Shell script linting for `scripts/` |
 
 ### CI Coverage
