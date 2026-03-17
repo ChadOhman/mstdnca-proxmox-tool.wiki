@@ -8,6 +8,7 @@ A datacenter-wide administration tool for Proxmox environments. Runs as an LXC c
 - **Web SSH terminal** — Browser-based SSH sessions with real-time collaboration and session sharing
 - **Service monitoring** — Track and manage PostgreSQL, Redis, Sidekiq, Jitsi, Prometheus, and more
 - **Application upgrade automation** — One-click upgrades for Mastodon (glitch-soc), Ghost, PeerTube, Elk, and Jitsi Meet
+- **Jibri recording & streaming** — OBS-like recording and RTMP live streaming for Jitsi Meet with SMB storage
 - **UniFi network visibility** — View devices and clients, traffic logs with GeoIP enrichment, device restart
 - **Prometheus integration** — Built-in metrics endpoint and exporter installation management
 - **Scheduled scans & auto-updates** — Configurable scan intervals and maintenance windows
@@ -60,6 +61,8 @@ See [Installation](Installation) for detailed setup instructions.
 | [SSH Terminal](SSH-Terminal) | Web terminal, session sharing, collaboration |
 | [Services](Services) | Service monitoring, PostgreSQL, Redis, Sidekiq management |
 | [Application Upgrades](Application-Upgrades) | Mastodon, Ghost, PeerTube, Elk, Jitsi upgrades |
+| [Jitsi Meet](Jitsi-Meet) | Jitsi install, upgrade, Cloudflare Zero Trust, Secure Domain |
+| [Jibri](Jibri) | Recording & RTMP streaming for Jitsi Meet |
 | [UniFi Integration](UniFi-Integration) | Network devices, clients, traffic logs, GeoIP |
 | [Prometheus](Prometheus) | Metrics endpoint, exporter management |
 | [API Reference](API-Reference) | REST API endpoints |

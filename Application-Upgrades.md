@@ -12,7 +12,8 @@ All upgrade operations require the `can_update` permission.
 | **Ghost** | Publishing and CMS platform |
 | **PeerTube** | Federated video hosting |
 | **Elk** | Mastodon web client |
-| **Jitsi Meet** | Video conferencing |
+| **[[Jitsi Meet]]** | Video conferencing (install, upgrade, Cloudflare Zero Trust, Secure Domain) |
+| **[[Jibri]]** | Recording & RTMP streaming for Jitsi Meet conferences |
 
 ## Common Workflow
 
@@ -135,14 +136,15 @@ Navigate to **Elk** to manage the Elk Mastodon web client.
 
 ## Jitsi Meet
 
-Navigate to **Jitsi** for the most feature-rich upgrade automation.
+Navigate to **Jitsi** for the most feature-rich upgrade automation. See the dedicated **[[Jitsi Meet]]** page for full documentation.
 
 ### Configuration
 
 | Field | Description |
 |-------|-------------|
 | Jitsi Guest | The VM/CT running Jitsi Meet |
-| Domain | The domain name for your Jitsi instance |
+| Hostname | Fully qualified domain name for the Jitsi instance |
+| TLS Certificate | Let's Encrypt, self-signed, or custom |
 | Current Version | Installed version |
 | Protection Type | Snapshot, backup, or skip |
 | Auto-Upgrade | Enable automatic upgrades |
@@ -153,10 +155,20 @@ Beyond standard upgrades, the Jitsi page supports:
 
 | Feature | Description |
 |---------|-------------|
-| **Cloudflare Tunnel** | Configure a CF tunnel for Jitsi access |
-| **Secure Domain** | Set up authenticated-only meetings |
-| **JVB REST Binding** | Configure Jitsi Videobridge HTTP API binding for Prometheus scraping |
+| **Cloudflare Zero Trust** | TCP-only or hybrid mode for Cloudflare Tunnel |
+| **Secure Domain** | Authenticated room creation with anonymous guest access |
+| **Prometheus Scraping** | JVB REST API metrics endpoint |
 | **Certificate Management** | Self-signed, Let's Encrypt, or custom certificates |
+
+## Jibri (Recording & Streaming)
+
+Navigate to **Jibri** to manage recording and RTMP streaming for Jitsi Meet. See the dedicated **[[Jibri]]** page for full documentation.
+
+Jibri runs on a **separate VM** (not LXC) and provides:
+- On-demand conference recording with OBS-like start/stop controls
+- RTMP live streaming to YouTube, Twitch, or custom endpoints
+- Direct SMB/CIFS mount for recording storage
+- Recording file management (list, download, delete)
 
 ## Shared Helpers
 

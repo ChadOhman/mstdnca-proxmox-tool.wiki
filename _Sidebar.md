@@ -16,6 +16,8 @@
 - [[SSH Terminal|SSH-Terminal]]
 - [[Services]]
 - [[Application Upgrades|Application-Upgrades]]
+- [[Jitsi Meet|Jitsi-Meet]]
+- [[Jibri]]
 - [[UniFi Integration|UniFi-Integration]]
 - [[Prometheus]]
 
