@@ -1,10 +1,13 @@
 # API Reference
 
-The tool provides internal REST API endpoints under the `/api` prefix. These are primarily used by the web UI via HTMX and JavaScript, but can be called directly.
+The tool provides two sets of API endpoints:
 
-## Authentication
+- **Internal API** (`/api`) — Used by the web UI via HTMX and JavaScript. Session-based auth.
+- **Mobile API v1** (`/api/v1`) — REST API for the iOS/Android mobile app. JWT token auth. See [[Mobile API]] for full documentation.
 
-All API endpoints require authentication. There is no standalone API key mechanism — requests must include one of:
+## Internal API Authentication
+
+All `/api` endpoints require authentication via one of:
 
 - **Session cookie** — Obtained by logging in via the web UI (`/login`)
 - **Cloudflare Access JWT** — `CF_Authorization` cookie set by Cloudflare Zero Trust

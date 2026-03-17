@@ -1,4 +1,4 @@
-# Mastdon Canada Management Tool
+# Lambnet Proxmox Tool
 
 A datacenter-wide administration tool for Proxmox environments. Runs as an LXC container and provides a web interface for managing APT updates, services, SSH terminals, UniFi network devices, and application upgrades across all your Proxmox hosts, VMs, and CTs.
 
@@ -63,15 +63,10 @@ See [Installation](Installation) for detailed setup instructions.
 | [Application Upgrades](Application-Upgrades) | Mastodon, Ghost, PeerTube, Elk, Jitsi upgrades |
 | [Jitsi Meet](Jitsi-Meet) | Jitsi install, upgrade, Cloudflare Zero Trust, Secure Domain |
 | [Jibri](Jibri) | Recording & RTMP streaming for Jitsi Meet |
-| [Mastodon](Mastodon) | Mastodon (glitch-soc) upgrade automation |
-| [Ghost](Ghost) | Ghost CMS upgrade automation |
-| [PeerTube](PeerTube) | PeerTube install and upgrade automation |
-| [Elk](Elk) | Elk Mastodon web client management |
-| [Prometheus App](Prometheus-App) | Prometheus install, upgrade, scrape config |
-| [Unpoller](Unpoller) | UniFi Prometheus exporter management |
 | [UniFi Integration](UniFi-Integration) | Network devices, clients, traffic logs, GeoIP |
 | [Prometheus](Prometheus) | Metrics endpoint, exporter management |
-| [API Reference](API-Reference) | REST API endpoints |
+| [API Reference](API-Reference) | Internal REST API endpoints (web UI) |
+| [Mobile API](Mobile-API) | Mobile app REST API (JWT auth, 13 endpoints) |
 | [Architecture](Architecture) | System design, database, background jobs |
 | [Development](Development) | Testing, linting, CI, code patterns |
 | [Deployment](Deployment) | Production setup, systemd, reverse proxy, self-updating |
