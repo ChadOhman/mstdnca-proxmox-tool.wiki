@@ -157,6 +157,31 @@ If you see multiple worker processes, update the systemd service to use `--worke
 6. **Check logs:** `journalctl -u jibri -f` for detailed error output
 7. **Jitsi server configured?** Ensure you ran "Configure Jitsi Server" from the Jibri page after installation
 
+### Moderation
+
+**"Save the instance URL and admin token first"** on the Mastodon tab: an admin needs to fill in the Mastodon Admin API card and click **Test Connection**.
+
+**Test Connection fails with 403:** the token is missing a scope (`read:accounts admin:read admin:write`), belongs to an account without an admin or moderator role, or a firewall or CDN in front of Mastodon is blocking the request. A "non-JSON reply" error points at the proxy.
+
+**Act on posts / maintenance buttons are disabled:**
+- "Configure the Mastodon app guest" — set the Mastodon guest under **Applications → Mastodon**; it needs an IP address and an SSH credential (its own or the default).
+- "Your role may not…" — grant `can_maintain_mastodon_accounts` (maintenance) or `can_moderate_staff` (staff targets) on **Security > Roles**.
+
+**"Run Test Connection first so MCAT knows which Mastodon account performs the action":** post actions need the linked account that Test Connection records.
+
+**Post action or maintenance fails with a Ruby or tootctl error:** the modal shows the first line of the error from the server. To reproduce by hand on the Mastodon guest:
+```bash
+su - mastodon -c 'cd ~/live && RAILS_ENV=production bin/tootctl accounts modify USERNAME --disable-2fa'
+```
+
+**No watched-post alerts:** check that **Enable alerts** is on in Watch settings, and that the posts are public, unlisted, or followers-only with the admin token's account following the author. Direct and private posts are never visible to the poll.
+
+**"Poll paused to stay under Mastodon's rate limit":** the poll hit its request reserve or a `429`. Watch fewer accounts or raise the poll interval; the poll recovers on its own.
+
+**Welcome DMs are not sent automatically:** auto-welcome must be on, the bot token must pass **Test bot token**, and only accounts discovered after the first poll are welcomed.
+
+**Moderation Discord alerts missing:** the moderation channel has its own webhook and **Enabled** switch under Settings; the server-admin webhook is never used for these.
+
 ## Diagnostic Commands
 
 ### Service Status

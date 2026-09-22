@@ -12,7 +12,8 @@ A datacenter-wide administration tool for Proxmox environments. Runs as an LXC c
 - **UniFi network visibility** — View devices and clients, traffic logs with GeoIP enrichment, device restart
 - **Prometheus integration** — Built-in metrics endpoint and exporter installation management
 - **Scheduled scans & auto-updates** — Configurable scan intervals and maintenance windows
-- **4-tier role-based access control** — Super Admin, Admin, Operator, and Viewer roles with tag-based guest filtering
+- **Mastodon & PeerTube moderation** — Reports with post and account actions, account lookup by handle/email/IP, watched-account alerts, welcome and reporter DMs, 2FA and password resets, and a moderator-visible activity log
+- **Role-based access control** — Super Admin, Admin, Operator, Viewer and Moderator roles, 20 permission flags, and tag-based guest filtering
 - **Encrypted credential storage** — SSH passwords and keys encrypted at rest with Fernet
 - **Cloudflare Zero Trust** — Optional SSO authentication via Cloudflare Access
 - **Local network bypass** — Trusted subnets skip authentication for seamless LAN access
@@ -28,7 +29,7 @@ A datacenter-wide administration tool for Proxmox environments. Runs as an LXC c
 | Frontend | Bootstrap 5.3.3 (dark theme), htmx 2.0.4, xterm.js |
 | Database | SQLite |
 | Connections | proxmoxer (Proxmox API), paramiko (SSH), UniFi Controller API |
-| Security | Fernet encryption, PyJWT (Cloudflare Access), 4-tier RBAC |
+| Security | Fernet encryption, PyJWT (Cloudflare Access), role-based access control |
 | Production | gunicorn with gevent worker |
 
 ## System Requirements
@@ -61,6 +62,7 @@ See [Installation](Installation) for detailed setup instructions.
 | [SSH Terminal](SSH-Terminal) | Web terminal, session sharing, collaboration |
 | [Services](Services) | Service monitoring, PostgreSQL, Redis, Sidekiq management |
 | [Application Upgrades](Application-Upgrades) | Mastodon, Ghost, PeerTube, Elk, Jitsi upgrades |
+| [Moderation](Moderation) | Mastodon/PeerTube moderation: reports, lookup, alerts, DMs, activity log |
 | [Jitsi Meet](Jitsi-Meet) | Jitsi install, upgrade, Cloudflare Zero Trust, Secure Domain |
 | [Jibri](Jibri) | Recording & RTMP streaming for Jitsi Meet |
 | [UniFi Integration](UniFi-Integration) | Network devices, clients, traffic logs, GeoIP |

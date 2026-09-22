@@ -1,5 +1,7 @@
 # Mastodon (glitch-soc)
 
+> Moderation tools (reports, account lookup, alerts, DMs) are documented on [Moderation](Moderation). This page covers installation and upgrades.
+
 The tool provides full upgrade automation for [Mastodon](https://joinmastodon.org/) (glitch-soc fork) instances. Navigate to **Applications > Mastodon** to access all features.
 
 All operations require the `can_update` permission.

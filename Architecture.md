@@ -26,7 +26,9 @@ Background Services (APScheduler)
 ├── Release checker ── Poll GitHub for new app releases
 ├── Auto-updater ───── Apply updates during maintenance windows
 ├── Auto-upgrader ──── Upgrade apps when new releases found
-├── Audit purge ────── Clean old audit log entries
+├── Audit purge ────── Clean old audit log entries (moderation entries kept longer)
+├── Moderation check ─ PeerTube ↔ Mastodon email cross-check
+├── Moderation watch ─ Watched posts, new signups, silent logins, auto-welcome
 └── UniFi poller ───── Poll UniFi controller for traffic events
 ```
 

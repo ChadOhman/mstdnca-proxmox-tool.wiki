@@ -4,7 +4,7 @@ Manage users, roles, and tags under **Security** (requires `can_manage_users` pe
 
 ## Roles
 
-The tool uses a 4-tier role hierarchy. Higher-level roles inherit all capabilities of lower levels.
+The tool uses a 4-tier level hierarchy (1–4). A role's level decides who can manage whom; what it can do is set by its permission flags.
 
 ### Built-in Roles
 
@@ -14,28 +14,38 @@ The tool uses a 4-tier role hierarchy. Higher-level roles inherit all capabiliti
 | **Admin** | 3 | Manage guests, hosts, users, services, schedules, and apply updates |
 | **Operator** | 2 | SSH into assigned guests, scan and apply updates on assigned guests, view hosts |
 | **Viewer** | 1 | Read-only access to dashboard and assigned guests |
+| **Moderator** | 2 | Dashboard and the [Moderation](Moderation) page only; no guests, hosts, terminal or settings |
 
 ### Permission Flags
 
-Each role has 13 granular permission flags:
+Each role has 20 granular permission flags:
 
-| Permission | Label | Super Admin | Admin | Operator | Viewer |
-|------------|-------|:-----------:|:-----:|:--------:|:------:|
-| `can_ssh` | SSH Terminal Access | Yes | Yes | Yes | No |
-| `can_update` | Apply Updates | Yes | Yes | Yes | No |
-| `can_manage_users` | Manage Users | Yes | Yes | No | No |
-| `can_manage_settings` | Manage Settings | Yes | No | No | No |
-| `can_manage_credentials` | Manage Credentials | Yes | No | No | No |
-| `can_view_hosts` | View Host Statistics | Yes | Yes | Yes | No |
-| `can_manage_hosts` | Manage Hosts | Yes | Yes | No | No |
-| `can_manage_guests` | Manage Guests | Yes | Yes | No | No |
-| `can_restart_unifi` | Restart UniFi Devices | Yes | Yes | No | No |
-| `can_view_audit_log` | View Audit Log | Yes | Yes | No | No |
-| `can_view_services` | View Services | Yes | Yes | No | No |
-| `can_edit_services` | Edit Services | Yes | Yes | No | No |
-| `can_view_unifi` | View Network (UniFi) | Yes | Yes | No | No |
+| Permission | Label | Super Admin | Admin | Operator | Viewer | Moderator |
+|------------|-------|:-----------:|:-----:|:--------:|:------:|:---------:|
+| `can_ssh` | SSH Terminal Access | Yes | Yes | Yes | No | No |
+| `can_update` | Apply Updates | Yes | Yes | Yes | No | No |
+| `can_manage_users` | Manage Users | Yes | Yes | No | No | No |
+| `can_manage_settings` | Manage Settings | Yes | No | No | No | No |
+| `can_manage_credentials` | Manage Credentials | Yes | No | No | No | No |
+| `can_view_hosts` | View Host Statistics | Yes | Yes | Yes | No | No |
+| `can_manage_hosts` | Manage Hosts | Yes | Yes | No | No | No |
+| `can_manage_guests` | Manage Guests | Yes | Yes | No | No | No |
+| `can_restart_unifi` | Restart UniFi Devices | Yes | Yes | No | No | No |
+| `can_view_audit_log` | View Audit Log | Yes | Yes | No | No | No |
+| `can_view_services` | View Services | Yes | Yes | No | No | No |
+| `can_edit_services` | Edit Services | Yes | Yes | No | No | No |
+| `can_view_unifi` | View Network (UniFi) | Yes | Yes | No | No | No |
+| `can_view_ipmi` | View IPMI (Hardware Health) | Yes | Yes | Yes | No | No |
+| `can_manage_ipmi` | Manage IPMI (Power Control) | Yes | Yes | No | No | No |
+| `can_moderate` | Moderate Applications | Yes | Yes | No | No | Yes |
+| `can_use_ai` | Use AI Assistant | Yes | Yes | No | No | No |
+| `can_view_guests` | View Guests & Update History | Yes | Yes | Yes | Yes | No |
+| `can_moderate_staff` | Act on Mastodon staff accounts | Yes | Yes | No | No | No |
+| `can_maintain_mastodon_accounts` | Mastodon account maintenance (2FA, password, email) | Yes | Yes | No | No | No |
 
 Super admins always have all permissions regardless of the role's flag settings.
+
+**Moderation flags.** `can_moderate` opens the [Moderation](Moderation) page; configuring it (API URLs, tokens, templates, watch settings) additionally needs the admin tier. `can_moderate_staff` is required to act on Mastodon accounts that hold a Mastodon role, and `can_maintain_mastodon_accounts` unlocks disabling 2FA, resetting passwords and changing emails. `can_view_guests` gates the Guests and Update History pages and the dashboard's infrastructure cards.
 
 ### Custom Roles
 
@@ -118,7 +128,10 @@ Logged events include:
 - SSH connections and disconnections
 - Credential management
 - Application upgrade operations
+- Moderation actions (account actions, report handling, watches, DMs, post actions, maintenance)
 
 Each audit entry records the user, action, resource type, resource ID/name, details (JSON), IP address, and UTC timestamp.
+
+Moderation entries are also shown to moderators on the Moderation page's [Activity log](Moderation#activity-log) and are kept longer (default 365 days) than other entries (90 days).
 
 Audit logs support anonymous entries (nullable `user_id`) for pre-authentication events like failed login attempts.

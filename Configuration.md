@@ -121,6 +121,18 @@ Under **Settings > Discord**, configure webhook notifications.
 | Upgrade Result | When an application upgrade completes (success/failure) |
 | App Update Available | When a new version of the tool itself is available |
 
+### Moderation Discord channel
+
+Moderation alerts use a **separate webhook**, so they can go to your moderators' channel instead of the server-admin one. Configure it in the **Moderation Discord channel** card under the main Discord settings: paste a webhook URL, tick **Enabled**, and use **Send test**.
+
+| Event | Description |
+|-------|-------------|
+| Watched account posted | A watched Mastodon account published a post |
+| New local account | A new account signed up |
+| Silent logins | Daily summary of accounts that log in but never post |
+
+If the moderation channel is off or unset, these alerts are dropped. They never fall back to the admin webhook. The rest of the moderation setup lives on the [Moderation](Moderation) page.
+
 ## UniFi Controller
 
 Under **Settings > UniFi Controller**, connect to your Ubiquiti UniFi network controller.
