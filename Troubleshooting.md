@@ -182,6 +182,16 @@ su - mastodon -c 'cd ~/live && RAILS_ENV=production bin/tootctl accounts modify 
 
 **Moderation Discord alerts missing:** the moderation channel has its own webhook and **Enabled** switch under Settings; the server-admin webhook is never used for these.
 
+### AI Assistant
+
+| Symptom | Cause / fix |
+|---------|-------------|
+| *AI assistant is not enabled* / *AI client not configured* | Enable it and store a valid API key under Settings > AI Assistant; a key that no longer decrypts (secret key rotated) must be re-entered |
+| *AI assistant access denied* | The role lacks `can_use_ai` |
+| The assistant says it cannot do something the page can | The role lacks that tool's permission, so the tool is not offered (see the tables on [AI Assistant](AI-Assistant)) |
+| *NetworkError when attempting to fetch resource* on send in Firefox | Fixed on main after v0.2.1 (PR #199); update the tool |
+| *The AI assistant encountered an internal error* | `journalctl -u lambnet-update-manager -g "Chat stream error"` for the traceback |
+
 ## Diagnostic Commands
 
 ### Service Status

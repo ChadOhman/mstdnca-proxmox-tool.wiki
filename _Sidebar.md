@@ -17,6 +17,7 @@
 - [[Services]]
 - [[Application Upgrades|Application-Upgrades]]
 - [[Moderation]]
+- [[AI Assistant|AI-Assistant]]
 - [[Jitsi Meet|Jitsi-Meet]]
 - [[Jibri]]
 - [[UniFi Integration|UniFi-Integration]]

@@ -45,6 +45,8 @@ Each role has 20 granular permission flags:
 
 Super admins always have all permissions regardless of the role's flag settings.
 
+**AI flag.** `can_use_ai` opens the [AI Assistant](AI-Assistant) sidebar; which tools the assistant may use is then decided by the user's other flags (for example `can_manage_guests` for power, snapshot and backup actions, `can_view_unifi` for network lookups), and guest scoping by tag applies exactly as on the pages.
+
 **Moderation flags.** `can_moderate` opens the [Moderation](Moderation) page; configuring it (API URLs, tokens, templates, watch settings) additionally needs the admin tier. `can_moderate_staff` is required to act on Mastodon accounts that hold a Mastodon role, and `can_maintain_mastodon_accounts` unlocks disabling 2FA, resetting passwords and changing emails. `can_view_guests` gates the Guests and Update History pages and the dashboard's infrastructure cards.
 
 ### Custom Roles

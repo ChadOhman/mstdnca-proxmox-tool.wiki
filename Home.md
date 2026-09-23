@@ -12,6 +12,7 @@ A datacenter-wide administration tool for Proxmox environments. Runs as an LXC c
 - **UniFi network visibility** — View devices and clients, traffic logs with GeoIP enrichment, device restart
 - **Prometheus integration** — Built-in metrics endpoint and exporter installation management
 - **Scheduled scans & auto-updates** — Configurable scan intervals and maintenance windows
+- **AI assistant** — Chat sidebar backed by the Claude API with permission-scoped tools: live guest and host resources, snapshots, backups, node updates, IPMI, UniFi lookups, and confirmed power/service actions
 - **Mastodon & PeerTube moderation** — Reports with post and account actions, account lookup by handle/email/IP, watched-account alerts, welcome and reporter DMs, 2FA and password resets, and a moderator-visible activity log
 - **Role-based access control** — Super Admin, Admin, Operator, Viewer and Moderator roles, 20 permission flags, and tag-based guest filtering
 - **Encrypted credential storage** — SSH passwords and keys encrypted at rest with Fernet
@@ -63,6 +64,7 @@ See [Installation](Installation) for detailed setup instructions.
 | [Services](Services) | Service monitoring, PostgreSQL, Redis, Sidekiq management |
 | [Application Upgrades](Application-Upgrades) | Mastodon, Ghost, PeerTube, Elk, Jitsi upgrades |
 | [Moderation](Moderation) | Mastodon/PeerTube moderation: reports, lookup, alerts, DMs, activity log |
+| [AI Assistant](AI-Assistant) | Chat sidebar, tool catalogue, permissions, two-phase confirmation |
 | [Jitsi Meet](Jitsi-Meet) | Jitsi install, upgrade, Cloudflare Zero Trust, Secure Domain |
 | [Jibri](Jibri) | Recording & RTMP streaming for Jitsi Meet |
 | [UniFi Integration](UniFi-Integration) | Network devices, clients, traffic logs, GeoIP |

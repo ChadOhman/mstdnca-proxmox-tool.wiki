@@ -192,6 +192,10 @@ Real-time collaboration uses Server-Sent Events (SSE) for presence and activity 
 - Other users can follow (read-only) via a separate WebSocket connection
 - A 100KB ring buffer stores recent output for late-joining followers
 
+## AI Assistant
+
+`routes/ai_chat.py` streams a chat turn as server-sent events over a POST to `/ai/chat`. Each turn runs up to five rounds: the Claude client (`clients/claude_client.py`) streams text and tool calls, `core/ai_tools.py` executes each tool exactly once and returns its JSON result, and the round's assistant content is replayed verbatim for the next call. Tools are plain functions in a registry keyed by name with a `required_permission`; `get_tools_for_user` offers a user only the tools they may call and `execute_tool` re-checks before running. State-changing tools implement a two-phase confirm (preview without `confirm`, execute with it) so the guard is server-side. Chat sessions, messages and per-request token usage live in `AIChatSession`, `AIChatMessage` and `AIUsageLog`. See [AI Assistant](AI-Assistant).
+
 ## Directory Structure
 
 ```
@@ -209,11 +213,14 @@ Real-time collaboration uses Server-Sent Events (SSE) for presence and activity 
 │   ├── proxmox_api.py      # Proxmox VE API
 │   ├── pbs_client.py       # Proxmox Backup Server API
 │   ├── unifi_client.py     # UniFi controller API
+│   ├── claude_client.py    # Claude API (streaming, tool use)
 │   └── unifi_geoip.py      # GeoIP lookup
 ├── core/                   # Business logic
 │   ├── scanner.py          # Guest/package scanning
 │   ├── scheduler.py        # APScheduler jobs
 │   ├── collaboration.py    # Presence, terminal sharing
+│   ├── ai_tools.py         # AI assistant tool registry (permission-gated handlers)
+│   ├── ai_context.py       # AI assistant system prompt and page context
 │   └── notifier.py         # Webhook notifications
 ├── apps/                   # Application upgrade automation
 │   ├── utils.py            # Shared helpers

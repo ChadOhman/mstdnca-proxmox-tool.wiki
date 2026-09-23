@@ -155,6 +155,20 @@ Upload a MaxMind GeoLite2-City database (`.mmdb` file) under Settings to enable 
 See [UniFi Integration](UniFi-Integration) for full details.
 
 
+## AI Assistant
+
+Under **Settings > AI Assistant** (super admin), connect the chat sidebar to the Claude API.
+
+| Field | Description |
+|-------|-------------|
+| Enable AI Assistant | Master switch; when off every chat request is refused |
+| API key | Anthropic API key (`sk-ant-...`), encrypted at rest |
+| Model | Claude Sonnet 5 (default), Claude Opus 5 or Claude Haiku 4.5 |
+| Max tokens | Longest reply the model may produce (default 16000) |
+| Daily request limit | Per-user cap on chat requests per rolling 24 hours (default 100) |
+
+**Test Connection** sends a one-token request with the saved key. Users also need the `can_use_ai` permission. See [AI Assistant](AI-Assistant) for the tools the assistant can use and how actions are confirmed.
+
 ## Application Settings
 
 Each managed application (Mastodon, Ghost, PeerTube, Elk, Jitsi, Jibri, Prometheus, Unpoller) stores its configuration as key-value pairs in the Settings table. These are managed through each application's dedicated page under **Applications**, not from the global Settings page.
