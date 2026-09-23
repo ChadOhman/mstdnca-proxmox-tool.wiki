@@ -1,4 +1,4 @@
-# LAMBNet Proxmox Tool
+# Mastodon Canada Proxmox Tool
 
 A datacenter-wide administration tool for Proxmox environments. Runs as an LXC container and provides a web interface for managing APT updates, services, SSH terminals, UniFi network devices, and application upgrades across all your Proxmox hosts, VMs, and CTs.
 
