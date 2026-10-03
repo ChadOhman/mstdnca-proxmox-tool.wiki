@@ -68,6 +68,25 @@ Click **Detect Versions** to automatically detect:
 
 The tool polls the configured GitHub repository (default: glitch-soc) for new releases. When a newer version is found, `mastodon_update_available` is set and a Discord notification is sent.
 
+## Mass Follow ("Follow for all")
+
+**Admin tier only** (Admin / Super Admin). The button and account box are hidden from other roles, and the endpoints return 403.
+
+The Mastodon page has an account box (default `announcements`) and a **Follow for all** button. After you confirm, it runs this on the app guest:
+
+```
+su - <mastodon user> -c '<rbenv PATH>; cd <app dir> && RAILS_ENV=production bin/tootctl accounts follow <account>'
+```
+
+This makes every local account follow `@<account>`. Output streams into a live modal. Notes:
+- Only a local username is accepted (letters, numbers, underscore, max 30). No `@domain`.
+- Only one run at a time. Starting another while one is running returns an error.
+- Times out after 10 minutes. Each run is audit-logged as `mastodon_follow_account` with the account and the result.
+
+## Active Users
+
+**Admin tier only.** **Applications > Mastodon > Active users** lists local accounts that signed in within a chosen window (default 30 days), with their email. It also has a CSV download for importing into a mail tool. Remote, unconfirmed, unapproved, disabled, suspended and memorial accounts are excluded. Every view and export is audit-logged (the window and the count, never the addresses).
+
 ## Multi-Server Support
 
 For high-availability deployments with multiple application servers:

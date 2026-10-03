@@ -49,6 +49,14 @@ Super admins always have all permissions regardless of the role's flag settings.
 
 **Moderation flags.** `can_moderate` opens the [Moderation](Moderation) page; configuring it (API URLs, tokens, templates, watch settings) additionally needs the admin tier. `can_moderate_staff` is required to act on Mastodon accounts that hold a Mastodon role, and `can_maintain_mastodon_accounts` unlocks disabling 2FA, resetting passwords and changing emails. `can_view_guests` gates the Guests and Update History pages and the dashboard's infrastructure cards.
 
+**Admin-tier gates.** A few features aren't behind a flag. They require the role's **level** to be 3 or higher (Admin, Super Admin, or a custom role with the *admin* base tier), whatever the role's flags are:
+
+| Feature | Where | Why it's admin-tier |
+|---------|-------|---------------------|
+| Mastodon **Follow for all** (mass-follow, default `@announcements`) | [Mastodon](Mastodon#mass-follow-follow-for-all) page | Changes the follows of every local account. `can_update` alone (e.g. Operator) is not enough |
+| Mastodon **Active users** list and CSV export | [Mastodon](Mastodon#active-users) / Applications card | Shows every active user's email address |
+| [Moderation](Moderation) configuration (API URLs, tokens, templates, watch settings) | Moderation page | Holds API tokens and instance-wide settings |
+
 ### Custom Roles
 
 Super admins can create custom roles under **Security > Roles**:
