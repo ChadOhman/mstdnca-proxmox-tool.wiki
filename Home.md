@@ -11,10 +11,11 @@ A datacenter-wide administration tool for Proxmox environments. Runs as an LXC c
 - **Jibri recording & streaming** — OBS-like recording and RTMP live streaming for Jitsi Meet with SMB storage
 - **UniFi network visibility** — View devices and clients, traffic logs with GeoIP enrichment, device restart
 - **Prometheus integration** — Built-in metrics endpoint and exporter installation management
+- **Guest creation** — Create new containers and VMs on a Proxmox node from the tool, with a live task log
 - **Scheduled scans & auto-updates** — Configurable scan intervals and maintenance windows
 - **AI assistant** — Chat sidebar backed by the Claude API with permission-scoped tools: live guest and host resources, snapshots, backups, node updates, IPMI, UniFi lookups, and confirmed power/service actions
 - **Mastodon & PeerTube moderation** — Reports with post and account actions, account lookup by handle/email/IP, watched-account alerts, welcome and reporter DMs, 2FA and password resets, and a moderator-visible activity log
-- **Role-based access control** — Super Admin, Admin, Operator, Viewer and Moderator roles, 20 permission flags, and tag-based guest filtering
+- **Role-based access control** — Super Admin, Admin, Operator, Viewer and Moderator roles, 21 permission flags, tag-based guest filtering, and tag-scoped host power control
 - **Encrypted credential storage** — SSH passwords and keys encrypted at rest with Fernet
 - **Cloudflare Zero Trust** — Optional SSO authentication via Cloudflare Access
 - **Local network bypass** — Trusted subnets skip authentication for seamless LAN access

@@ -53,6 +53,24 @@ ps aux | grep gunicorn
 ```
 If you see multiple worker processes, update the systemd service to use `--workers 1`.
 
+### Creating a Guest Is Refused
+
+**Symptom:** **Guests > Create VM / CT** reports that the Proxmox API user is not allowed to create guests, or the button is missing.
+
+**Steps:**
+1. **Button missing:** the user's role lacks `can_create_guests` (see [User Management](User-Management#permission-flags))
+2. **API user not allowed:** the token or user the host is connected with needs `VM.Allocate`, `Datastore.AllocateSpace`, `Datastore.Audit` and `SDN.Use`, plus `Sys.Audit` to list bridges. A read-only token is enough for discovery but not for creating
+3. **"Proxmox rejected one of the settings":** the tool's server log names the setting Proxmox refused
+4. **No templates or ISOs listed:** the tool does not download them; add them to a storage on that node in Proxmox
+
+See [Guests](Guests#creating-guests).
+
+### Host Power Buttons Are Missing
+
+**Symptom:** a user with `can_manage_ipmi` sees a lock note instead of power buttons on a host's IPMI page.
+
+**Cause:** below admin tier, power control only applies to hosts that share one of the user's tags, and untagged hosts are admin-tier only. Tag the host on its detail page and give the user the same tag. See [Hosts](Hosts#host-tags).
+
 ### Guest Discovery Fails
 
 **Symptom:** "Discover Guests" returns no guests or shows an error.

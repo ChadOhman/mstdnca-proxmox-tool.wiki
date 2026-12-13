@@ -106,6 +106,7 @@ There are 25+ migrations covering fields like:
 
 - `user_tags` — Many-to-many: users to tags
 - `guest_tags` — Many-to-many: guests to tags
+- `host_tags` — Many-to-many: Proxmox hosts to tags (scopes IPMI power control)
 
 ### Key Indexes
 
@@ -218,6 +219,7 @@ Real-time collaboration uses Server-Sent Events (SSE) for presence and activity 
 ├── core/                   # Business logic
 │   ├── scanner.py          # Guest/package scanning
 │   ├── scheduler.py        # APScheduler jobs
+│   ├── guest_create.py     # Validation and Proxmox parameters for new CTs/VMs
 │   ├── collaboration.py    # Presence, terminal sharing
 │   ├── ai_tools.py         # AI assistant tool registry (permission-gated handlers)
 │   ├── ai_context.py       # AI assistant system prompt and page context

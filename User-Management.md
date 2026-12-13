@@ -18,7 +18,7 @@ The tool uses a 4-tier level hierarchy (1–4). A role's level decides who can m
 
 ### Permission Flags
 
-Each role has 20 granular permission flags:
+Each role has 21 granular permission flags:
 
 | Permission | Label | Super Admin | Admin | Operator | Viewer | Moderator |
 |------------|-------|:-----------:|:-----:|:--------:|:------:|:---------:|
@@ -42,10 +42,15 @@ Each role has 20 granular permission flags:
 | `can_view_guests` | View Guests & Update History | Yes | Yes | Yes | Yes | No |
 | `can_moderate_staff` | Act on Mastodon staff accounts | Yes | Yes | No | No | No |
 | `can_maintain_mastodon_accounts` | Mastodon account maintenance (2FA, password, email) | Yes | Yes | No | No | No |
+| `can_create_guests` | Create Guests (new VMs & containers) | Yes | Yes | No | No | No |
 
 Super admins always have all permissions regardless of the role's flag settings.
 
 **AI flag.** `can_use_ai` opens the [AI Assistant](AI-Assistant) sidebar; which tools the assistant may use is then decided by the user's other flags (for example `can_manage_guests` for power, snapshot and backup actions, `can_view_unifi` for network lookups), and guest scoping by tag applies exactly as on the pages.
+
+**Guest creation flag.** `can_create_guests` opens **Guests > Create VM / CT** (see [Guests](Guests#creating-guests)). Existing admin-tier roles were given it automatically when the feature was added. A user below admin tier who has it must put at least one of their own tags on the guest they create.
+
+**IPMI power and host tags.** `can_manage_ipmi` says a role may use the physical power switch; below admin tier, [host tags](Hosts#host-tags) decide which hosts it applies to.
 
 **Moderation flags.** `can_moderate` opens the [Moderation](Moderation) page; configuring it (API URLs, tokens, templates, watch settings) additionally needs the admin tier. `can_moderate_staff` is required to act on Mastodon accounts that hold a Mastodon role, and `can_maintain_mastodon_accounts` unlocks disabling 2FA, resetting passwords and changing emails. `can_view_guests` gates the Guests and Update History pages and the dashboard's infrastructure cards.
 
@@ -71,15 +76,17 @@ Custom roles can be deleted; built-in roles cannot.
 
 ## Tags
 
-Tags control which guests non-admin users can access. They sync with Proxmox guest tags.
+Tags control which guests non-admin users can access, and which hosts they can power on and off. Guest tags sync with Proxmox guest tags; host tags live only in this tool.
 
 ### How Tags Work
 
 - Tags are created under **Security > Tags** with a name and hex color (`#RRGGBB`)
-- Tags are assigned to both **users** and **guests**
+- Tags are assigned to **users**, **guests** and **hosts**
 - A user can only see and manage guests that share at least one of their assigned tags
-- **Super admins** see all guests regardless of tags
-- **Untagged guests** are only accessible to super admins
+- **Admin-tier roles** (Super Admin, Admin, or a custom role with the *admin* base tier) see all guests regardless of tags
+- **Untagged guests** are only accessible to admin-tier roles
+- A user with `can_manage_ipmi` can only power hosts that share at least one of their assigned tags; admin-tier roles can power any host, and **untagged hosts** are admin-tier only (see [Hosts](Hosts#host-tags))
+- Tags do not restrict *viewing* hosts or their hardware health
 
 ### Tag-Based Access Control Example
 
@@ -88,6 +95,7 @@ Tags control which guests non-admin users can access. They sync with Proxmox gue
 | alice (operator) | `production`, `web` | Guests tagged with `production` or `web` |
 | bob (operator) | `staging` | Guests tagged with `staging` |
 | carol (super_admin) | (any) | All guests |
+| dave (custom role with `can_manage_ipmi`) | `rack-a` | Power control on hosts tagged `rack-a` only |
 
 ### UniFi Network Mapping
 
@@ -120,7 +128,7 @@ Users created via Cloudflare Access auto-provisioning start as viewers with no t
 | Display Name | Optional friendly name shown in the UI |
 | Password | Minimum 8 characters |
 | Role | Determines permission level |
-| Tags | Controls guest access (for non-admin users) |
+| Tags | Controls guest access and host power control (for non-admin users) |
 | Active | Deactivated users cannot log in |
 | Timezone | IANA timezone for displaying timestamps (e.g., `America/Toronto`) |
 
@@ -131,8 +139,8 @@ All significant user actions are logged and visible under **Security > Audit Log
 Logged events include:
 - Login, logout, and failed login attempts
 - User, role, and tag creation/modification/deletion
-- Guest operations (add, edit, delete, power actions, snapshots, backups)
-- Host discovery and connection tests
+- Guest operations (create, add, edit, delete, power actions, snapshots, backups)
+- Host discovery, connection tests, tag changes and IPMI power actions
 - Service management (start, stop, restart)
 - Settings changes
 - SSH connections and disconnections

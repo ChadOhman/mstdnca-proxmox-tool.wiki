@@ -63,7 +63,7 @@ The assistant is only offered the tools its user is allowed to use. A tool with 
 | `get_host_updates` | `can_view_hosts` | Pending apt packages on the node itself, queried live with severity; falls back to the last scheduled scan if the host is unreachable. Also reports a running or finished apply job. |
 | `manage_host_updates` | `can_manage_hosts` | `refresh` runs apt-get update (no confirmation needed); `apply` runs the same SSH dist-upgrade job as the host page; `cancel` stops a running job. |
 | `get_ipmi_status` | `can_view_ipmi` | BMC hardware status: physical power state, health and failing subsystems, model/serial/BIOS, temperatures, fans, power supplies, power draw, optionally the System Event Log. |
-| `control_ipmi_power` | `can_manage_ipmi` | Physical power on, graceful shutdown, off, reset or cycle through the BMC. The preview reads the current power state and warns that off/reset/cycle take every guest on the host down. |
+| `control_ipmi_power` | `can_manage_ipmi` | Physical power on, graceful shutdown, off, reset or cycle through the BMC. The preview reads the current power state and warns that off/reset/cycle take every guest on the host down. Below admin tier it only works on hosts carrying one of the user's tags ([host tags](Hosts#host-tags)), and is refused at the preview step otherwise. |
 
 ### Network (UniFi)
 

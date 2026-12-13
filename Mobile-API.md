@@ -445,6 +445,7 @@ List all Proxmox hosts with guest counts.
       "hostname": "10.0.0.1",
       "port": 8006,
       "host_type": "pve",
+      "tags": [{"id": 3, "name": "rack-a", "color": "#198754"}],
       "guest_count": 15
     },
     {
@@ -453,6 +454,7 @@ List all Proxmox hosts with guest counts.
       "hostname": "10.0.0.5",
       "port": 8007,
       "host_type": "pbs",
+      "tags": [],
       "guest_count": 0
     }
   ]
@@ -478,6 +480,7 @@ Host details with live stats from the Proxmox API (PVE hosts only).
     "hostname": "10.0.0.1",
     "port": 8006,
     "host_type": "pve",
+    "tags": [{"id": 3, "name": "rack-a", "color": "#198754"}],
     "verify_ssl": false,
     "live_stats": {
       "cpu": 0.15,
@@ -491,7 +494,7 @@ Host details with live stats from the Proxmox API (PVE hosts only).
 }
 ```
 
-The `live_stats` field is omitted for PBS hosts or if the Proxmox API is unreachable.
+The `live_stats` field is omitted for PBS hosts or if the Proxmox API is unreachable. `tags` lists the host's [tags](Hosts#host-tags), which scope IPMI power control.
 
 **Errors:** `403` (insufficient permissions), `404` (not found)
 

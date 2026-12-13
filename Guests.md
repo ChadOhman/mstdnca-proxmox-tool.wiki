@@ -1,6 +1,6 @@
 # Guests
 
-Guests are the VMs and containers managed by the tool. They can be discovered automatically from Proxmox or added manually.
+Guests are the VMs and containers managed by the tool. They can be discovered automatically from Proxmox, [created from the tool](#creating-guests), or added manually.
 
 ## Guest Types
 
@@ -166,6 +166,58 @@ For guests with a MAC address (discovered from Proxmox), UniFi client actions ar
 | **Reconnect** | Force the client to reconnect to the network |
 | **Block** | Block the client from the network |
 | **Unblock** | Unblock a previously blocked client |
+
+## Creating Guests
+
+**Guests > Create VM / CT** provisions a new container or virtual machine on a Proxmox VE host and adds it to the guest list once Proxmox has finished. The button is shown to users with the `can_create_guests` permission.
+
+### What You Can Create
+
+| Type | What you get |
+|------|--------------|
+| **Container (CT)** | A container built from a template already downloaded to the node, ready to boot. Root disk, CPU, memory and swap, bridge with optional VLAN, DHCP or a static IPv4 address with gateway, unprivileged with nesting enabled by default (both can be unticked). Optionally a root password and SSH public keys. |
+| **Virtual Machine (VM)** | An empty VM with an optional installer ISO attached; install the operating system from the Proxmox console. VirtIO SCSI disk and VirtIO network by default. Choosing UEFI adds an EFI disk, and a TPM 2.0 device can be added for Windows 11; Windows OS types get SATA and e1000 hardware the installer can see without VirtIO drivers. |
+
+Defaults are 512 MiB memory and an 8 GiB disk for a container, and 2048 MiB and 32 GiB for a VM. The form lists only what the selected host's node actually has: its storages, container templates, ISOs and bridges. Templates and ISOs are not downloaded by the tool; add them in Proxmox first.
+
+### Steps
+
+1. Go to **Guests > Create VM / CT**
+2. Pick the host, then **Container** or **Virtual Machine**
+3. Set the name and VMID (the next free VMID is suggested)
+4. Choose the template or ISO, the storage, and the CPU, memory and disk sizes
+5. Choose the bridge, optional VLAN, and DHCP or a static address such as `10.0.0.50/24` with its gateway
+6. For a container, set root access: a root password, SSH public keys, or both
+7. Under **In this tool**, pick tags and optionally an SSH credential for the new guest
+8. Choose whether to start the guest when it is created and whether to start it at boot, then create
+
+The guest is created on the selected host's own node. A progress page shows the live Proxmox task log; when the task finishes, the guest is added to the guest list with its VMID, tags, IP address (if static) and MAC address, and the page links straight to it. A failed or cancelled task adds nothing.
+
+### Tags and Credentials
+
+- Tags picked on the form are set in Proxmox as well, so they survive the next **Discover Guests**
+- A user below admin tier must pick at least one of their own tags, because tags are what let them see the guest afterwards (see [User Management](User-Management#tags))
+- For a container, **Authorize that credential's public key for root** adds the public half of the chosen key-based SSH credential to root's `authorized_keys`, so the tool can scan and open a terminal on the new container straight away
+
+### Permissions Required
+
+| Who | Needs |
+|-----|-------|
+| The user | `can_create_guests`. Super Admin and Admin have it by default; Operator, Viewer and Moderator do not. It can be turned on for a custom role under **Security > Roles** |
+| The Proxmox API user or token | `VM.Allocate`, `Datastore.AllocateSpace`, `Datastore.Audit` and `SDN.Use`, plus `Sys.Audit` to list the node's bridges |
+
+If the API user lacks these, the create is refused and the page says the Proxmox API user is not allowed to create guests. A read-only token can discover guests but cannot create them.
+
+### Validation
+
+The form is checked before anything is sent to Proxmox, and a rejected form keeps what you entered (except passwords):
+
+- The VMID must be free in the cluster
+- A static address needs its prefix length and must be a host address, not the network or broadcast address
+- The root password and its confirmation must match
+- SSH public keys must be valid public keys, one per line
+
+Creating a guest is audit-logged as `guest_create`.
 
 ## Adding Standalone Guests
 
