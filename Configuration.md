@@ -39,7 +39,7 @@ API token authentication is recommended over password auth for security. Create 
 
 ## Credentials
 
-Manage SSH credentials under **Security > Credentials** (requires `can_manage_credentials` permission).
+Manage SSH credentials under **Security > Credentials** (requires `can_manage_credentials`, which only Super Admin has by default). A role with `can_manage_tag_credentials` gets its own, narrower Credentials page instead; see [Self-Service Credentials](#self-service-credentials).
 
 ### Credential Types
 
@@ -58,8 +58,43 @@ Manage SSH credentials under **Security > Credentials** (requires `can_manage_cr
 | Password / Private Key | Encrypted with Fernet before storage |
 | Sudo Password | Optional, for non-root SSH users (encrypted) |
 | Default | Mark as the default credential for guests without a specific credential assigned |
+| Limit to tags | Optional. Restricts where the credential can be used and who can pick it; see [Limiting a Credential to Tags](#limiting-a-credential-to-tags) |
 
 Credentials are encrypted using Fernet symmetric encryption. The encryption key is stored at `/etc/lambnet/secret.key` with `0600` permissions.
+
+### Limiting a Credential to Tags
+
+Tick one or more tags under **Limit to tags** when adding or editing a credential. The **Limited To** column on the Credentials tab shows the result ("Any guest" when no tag is ticked).
+
+| Question | With tags | Without tags |
+|----------|-----------|--------------|
+| **Where can it be used?** | Only on guests and hosts carrying one of its tags | On any guest or host |
+| **Who can pick it for a guest?** | Admin-tier roles, and users who hold one of its tags | Admin-tier roles only |
+| **Can it be the default?** | No | Yes |
+
+Why it matters: when the tool connects with a password credential, it sends that password to the guest. Someone with root on their own guest could attach another group's credential to it and read the password. Tag limits stop that: a user below admin tier is only offered, and can only assign, credentials that share a tag with them.
+
+- **Recommended setup for a separate group:** create a key-based credential for the group, tick the group's tag, and give the group's users that tag
+- **The limit holds at connection time.** If a guest loses the tag, or the credential's tags change, the credential stays assigned but is no longer used on that guest. The guest falls back to the default credential (or to none). The guest page says "assigned but not used", and the Credentials tab lists such guests under **Used By**
+- **Picking one is refused with a reason** when the guest does not carry the tag, for example "Credential 'pixelfed-key' is limited to guests tagged pixelfed."
+- **An unrelated edit never drops a credential.** Saving a guest keeps the credential it already has, even if the person saving could not have picked it
+- **Deleting a tag** removes it from credentials too. A credential that loses its last tag is no longer limited: it can be used on any guest again, and only admin-tier roles can assign it. Check the **Limited To** column before deleting a tag
+- **The default credential cannot be limited**, because it is used on every guest that has no credential of its own. If people outside your team have root on any guest, keep the default key-based or leave it unset
+
+### Self-Service Credentials
+
+Give a role **Manage Credentials for Own Tags** (`can_manage_tag_credentials`, under **Security > Roles**) to let its users manage credentials for their own tags without a Super Admin. It is off by default for every role except Super Admin.
+
+Users in such a role get a **Credentials** link in the navigation. On that page they can:
+
+| Action | Rule |
+|--------|------|
+| **Add** a credential | It must be limited to at least one tag, and only tags the user holds are offered |
+| **Edit** or **delete** a credential | Only when *all* of its tags are tags the user holds |
+
+They cannot see or change a credential shared with a tag they do not hold, a credential without tags, the default credential, or a saved root password. They cannot set the default credential, and no stored password or key is ever shown back to them.
+
+Super Admins are unaffected and keep managing every credential under **Security > Credentials**.
 
 ### Saved Root Passwords
 
@@ -74,7 +109,7 @@ A stored credential is write-only: once saved, its password or key is never show
 ### Credential Resolution Order
 
 When connecting to a guest (SSH terminal or scanning):
-1. **Per-guest credential** — If a specific credential is assigned to the guest
+1. **Per-guest credential** — If a specific credential is assigned to the guest and its tag limit, if any, allows that guest
 2. **Default credential** — The credential marked as default
 3. **Ad-hoc credentials** — Entered at connection time (terminal only, stored encrypted in session)
 

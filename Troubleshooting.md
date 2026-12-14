@@ -94,7 +94,7 @@ See [Guests](Guests#creating-guests).
    ```bash
    ssh <username>@<guest-ip>
    ```
-3. **Credential check:** Ensure the correct credential is assigned (per-guest or default)
+3. **Credential check:** Ensure the correct credential is assigned (per-guest or default). If the guest page says the credential is "assigned but not used", the credential is limited to tags the guest does not carry: add the tag to the guest or pick another credential
 4. **Key type:** If using SSH key auth, verify the key format (RSA, Ed25519, or ECDSA)
 5. **Firewall:** Ensure port 22 is open on the guest
 6. **IP resolution:** If the stored IP is wrong, try:

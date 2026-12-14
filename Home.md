@@ -15,7 +15,7 @@ A datacenter-wide administration tool for Proxmox environments. Runs as an LXC c
 - **Scheduled scans & auto-updates** — Configurable scan intervals and maintenance windows
 - **AI assistant** — Chat sidebar backed by the Claude API with permission-scoped tools: live guest and host resources, snapshots, backups, node updates, IPMI, UniFi lookups, and confirmed power/service actions
 - **Mastodon & PeerTube moderation** — Reports with post and account actions, account lookup by handle/email/IP, watched-account alerts, welcome and reporter DMs, 2FA and password resets, and a moderator-visible activity log
-- **Role-based access control** — Super Admin, Admin, Operator, Viewer and Moderator roles, 21 permission flags, tag-based guest filtering, and tag-scoped host power control
+- **Role-based access control** — Super Admin, Admin, Operator, Viewer and Moderator roles, 22 permission flags, tag-based guest filtering, and tag-scoped host power control
 - **Encrypted credential storage** — SSH passwords and keys encrypted at rest with Fernet
 - **Cloudflare Zero Trust** — Optional SSO authentication via Cloudflare Access
 - **Local network bypass** — Trusted subnets skip authentication for seamless LAN access

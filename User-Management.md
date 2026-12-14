@@ -18,7 +18,7 @@ The tool uses a 4-tier level hierarchy (1–4). A role's level decides who can m
 
 ### Permission Flags
 
-Each role has 21 granular permission flags:
+Each role has 22 granular permission flags:
 
 | Permission | Label | Super Admin | Admin | Operator | Viewer | Moderator |
 |------------|-------|:-----------:|:-----:|:--------:|:------:|:---------:|
@@ -43,12 +43,15 @@ Each role has 21 granular permission flags:
 | `can_moderate_staff` | Act on Mastodon staff accounts | Yes | Yes | No | No | No |
 | `can_maintain_mastodon_accounts` | Mastodon account maintenance (2FA, password, email) | Yes | Yes | No | No | No |
 | `can_create_guests` | Create Guests (new VMs & containers) | Yes | Yes | No | No | No |
+| `can_manage_tag_credentials` | Manage Credentials for Own Tags | Yes | No | No | No | No |
 
 Super admins always have all permissions regardless of the role's flag settings.
 
 **AI flag.** `can_use_ai` opens the [AI Assistant](AI-Assistant) sidebar; which tools the assistant may use is then decided by the user's other flags (for example `can_manage_guests` for power, snapshot and backup actions, `can_view_unifi` for network lookups), and guest scoping by tag applies exactly as on the pages.
 
 **Guest creation flag.** `can_create_guests` opens **Guests > Create VM / CT** (see [Guests](Guests#creating-guests)). Existing admin-tier roles were given it automatically when the feature was added. A user below admin tier who has it must put at least one of their own tags on the guest they create.
+
+**Credential flags.** `can_manage_credentials` manages every SSH credential and can reveal saved root passwords; keep it for Super Admins. `can_manage_tag_credentials` is the self-service form: its users add credentials limited to tags they hold, and edit or delete only credentials whose tags are all theirs (see [Configuration](Configuration#self-service-credentials)). No existing role was given it when it was added.
 
 **IPMI power and host tags.** `can_manage_ipmi` says a role may use the physical power switch; below admin tier, [host tags](Hosts#host-tags) decide which hosts it applies to.
 
@@ -86,6 +89,7 @@ Tags control which guests non-admin users can access, and which hosts they can p
 - **Admin-tier roles** (Super Admin, Admin, or a custom role with the *admin* base tier) see all guests regardless of tags
 - **Untagged guests** are only accessible to admin-tier roles
 - A user with `can_manage_ipmi` can only power hosts that share at least one of their assigned tags; admin-tier roles can power any host, and **untagged hosts** are admin-tier only (see [Hosts](Hosts#host-tags))
+- An SSH **credential** can be limited to tags: it is then only used on guests and hosts with one of them, and a user below admin tier can only pick a credential that shares a tag with them (see [Configuration](Configuration#limiting-a-credential-to-tags))
 - Tags do not restrict *viewing* hosts or their hardware health
 
 ### Tag-Based Access Control Example
@@ -96,6 +100,7 @@ Tags control which guests non-admin users can access, and which hosts they can p
 | bob (operator) | `staging` | Guests tagged with `staging` |
 | carol (super_admin) | (any) | All guests |
 | dave (custom role with `can_manage_ipmi`) | `rack-a` | Power control on hosts tagged `rack-a` only |
+| erin (custom role with `can_manage_tag_credentials`) | `pixelfed` | Guests tagged `pixelfed`, and her own Credentials page for credentials limited to `pixelfed` |
 
 ### UniFi Network Mapping
 

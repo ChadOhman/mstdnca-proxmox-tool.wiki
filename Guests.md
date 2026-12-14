@@ -45,7 +45,7 @@ Navigate to **Guests** to see all managed guests. The list shows:
 Click any guest to view its detail page with:
 
 - IP address, connection method, power state
-- Assigned credential, maintenance window, auto-update toggle
+- Assigned credential, maintenance window, auto-update toggle. The credential dropdown lists only credentials that can be used on this guest and that you may pick (see [Configuration — Limiting a Credential to Tags](Configuration#limiting-a-credential-to-tags))
 - For a container created with a saved root password, a **Root password** row with a **Reveal** button (admins only; see [Saved Root Password](#saved-root-password))
 - Tags and backup defaults
 - Pending updates with severity and reboot indicators
@@ -189,7 +189,7 @@ Defaults are 512 MiB memory and an 8 GiB disk for a container, and 2048 MiB and 
 4. Choose the template or ISO, the storage, and the CPU, memory and disk sizes
 5. Choose the bridge, optional VLAN, and DHCP or a static address such as `10.0.0.50/24` with its gateway
 6. For a container, set root access: a root password, SSH public keys, or both. If you set a password, choose whether the tool keeps it (see [Saved Root Password](#saved-root-password))
-7. Under **In this tool**, pick tags and optionally an SSH credential for the new guest
+7. Under **In this tool**, pick tags and optionally an SSH credential for the new guest. A credential shown as "— *tag* only" needs the guest to get that tag
 8. Choose whether to start the guest when it is created and whether to start it at boot, then create
 
 The guest is created on the selected host's own node. A progress page shows the live Proxmox task log; when the task finishes, the guest is added to the guest list with its VMID, tags, IP address (if static) and MAC address, and the page links straight to it. A failed or cancelled task adds nothing.
@@ -199,6 +199,8 @@ The guest is created on the selected host's own node. A progress page shows the 
 - Tags picked on the form are set in Proxmox as well, so they survive the next **Discover Guests**
 - A user below admin tier must pick at least one of their own tags, because tags are what let them see the guest afterwards (see [User Management](User-Management#tags))
 - For a container, **Authorize that credential's public key for root** adds the public half of the chosen key-based SSH credential to root's `authorized_keys`, so the tool can scan and open a terminal on the new container straight away
+
+- A credential limited to tags is only accepted if the new guest gets one of those tags, and a user below admin tier is only offered credentials that share a tag with them. **Use default** with **Authorize** ticked needs a key-based default credential to exist (see [Configuration — Limiting a Credential to Tags](Configuration#limiting-a-credential-to-tags))
 
 ### Saved Root Password
 

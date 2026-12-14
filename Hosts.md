@@ -123,5 +123,6 @@ For PVE hosts with an SSH credential assigned, you can check and apply APT updat
 To use host-level APT operations, assign an SSH credential to the host:
 1. On the host detail page, select an SSH credential from the dropdown
 2. The credential must have access to the host (typically `root` with a password or SSH key)
+3. A credential limited to tags can only be assigned to a host carrying one of those [host tags](#host-tags), and is not used if the host later loses the tag
 
 See [Configuration — Credentials](Configuration#credentials) for credential setup.
