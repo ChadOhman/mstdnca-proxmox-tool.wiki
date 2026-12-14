@@ -61,6 +61,16 @@ Manage SSH credentials under **Security > Credentials** (requires `can_manage_cr
 
 Credentials are encrypted using Fernet symmetric encryption. The encryption key is stored at `/etc/lambnet/secret.key` with `0600` permissions.
 
+### Saved Root Passwords
+
+A stored credential is write-only: once saved, its password or key is never shown again. The one exception is a **saved root password**, which the tool creates when a container is made with **Save the root password in this tool** ticked (see [Guests — Saved Root Password](Guests#saved-root-password)).
+
+- It is listed as `root@<name> (CT <vmid>)` with a "saved root password" badge, and the **Used By** column names the guest it belongs to
+- **Reveal** shows the password for one minute; each reveal is audit-logged as `credential_reveal`
+- It cannot be made the default credential and is not offered when assigning an SSH credential to a guest or host
+- Editing it to hold an SSH key turns it into an ordinary, write-only credential
+- Admins without `can_manage_credentials` reveal it from the guest's detail page instead
+
 ### Credential Resolution Order
 
 When connecting to a guest (SSH terminal or scanning):

@@ -144,7 +144,7 @@ Logged events include:
 - Service management (start, stop, restart)
 - Settings changes
 - SSH connections and disconnections
-- Credential management
+- Credential management, including each reveal of a saved root password (`credential_reveal`)
 - Application upgrade operations
 - Moderation actions (account actions, report handling, watches, DMs, post actions, maintenance)
 

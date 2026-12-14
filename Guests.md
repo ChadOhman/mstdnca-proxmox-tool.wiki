@@ -46,6 +46,7 @@ Click any guest to view its detail page with:
 
 - IP address, connection method, power state
 - Assigned credential, maintenance window, auto-update toggle
+- For a container created with a saved root password, a **Root password** row with a **Reveal** button (admins only; see [Saved Root Password](#saved-root-password))
 - Tags and backup defaults
 - Pending updates with severity and reboot indicators
 - Recent audit log entries
@@ -187,7 +188,7 @@ Defaults are 512 MiB memory and an 8 GiB disk for a container, and 2048 MiB and 
 3. Set the name and VMID (the next free VMID is suggested)
 4. Choose the template or ISO, the storage, and the CPU, memory and disk sizes
 5. Choose the bridge, optional VLAN, and DHCP or a static address such as `10.0.0.50/24` with its gateway
-6. For a container, set root access: a root password, SSH public keys, or both
+6. For a container, set root access: a root password, SSH public keys, or both. If you set a password, choose whether the tool keeps it (see [Saved Root Password](#saved-root-password))
 7. Under **In this tool**, pick tags and optionally an SSH credential for the new guest
 8. Choose whether to start the guest when it is created and whether to start it at boot, then create
 
@@ -198,6 +199,25 @@ The guest is created on the selected host's own node. A progress page shows the 
 - Tags picked on the form are set in Proxmox as well, so they survive the next **Discover Guests**
 - A user below admin tier must pick at least one of their own tags, because tags are what let them see the guest afterwards (see [User Management](User-Management#tags))
 - For a container, **Authorize that credential's public key for root** adds the public half of the chosen key-based SSH credential to root's `authorized_keys`, so the tool can scan and open a terminal on the new container straight away
+
+### Saved Root Password
+
+When you set a root password for a new container, **Save the root password in this tool** is ticked by default. The tool then keeps the password, encrypted, so that an admin can look it up later. Untick the box and the tool forgets the password as soon as it has been sent to Proxmox.
+
+| Question | Answer |
+|----------|--------|
+| **What is saved?** | The root password of a container, as it was set at creation. Nothing is saved for a VM: a VM is installed from an ISO, so the tool never sees a password for it. |
+| **Who can look it up?** | Users at admin tier (Admin and Super Admin) who can see the guest. They get a **Root password** row with a **Reveal** button on the guest's detail page. The user who created the container cannot look it up unless they are an admin. |
+| **Where else is it?** | Under **Security > Credentials**, listed as `root@<name> (CT <vmid>)` with a "saved root password" badge and its own **Reveal** button. That tab is for Super Admins (it needs `can_manage_credentials`). |
+| **What does Reveal do?** | It fetches the password when you click, shows it for one minute with **Copy** and **Hide** buttons, then hides it again. The password is not in the page until you click. |
+| **Is it logged?** | Yes. Every reveal is audit-logged as `credential_reveal` with the user, the guest and the time. The password itself is never written to the audit log. |
+
+Things to know:
+
+- **It is not an SSH credential.** The tool does not use it to scan the guest or open a terminal, it is not offered in any credential dropdown, and it cannot be made the default credential. Many container templates do not let root log in over SSH with a password, so expect to use it at the Proxmox console
+- **It is the password set at creation.** If root's password is later changed inside the container, the saved copy is not updated. A Super Admin can replace or delete it under **Security > Credentials**
+- **A failed creation saves nothing.** If Proxmox reports that the creation task failed or was cancelled, the saved password is removed again
+- **Removing the guest keeps the password.** If the guest is deleted from the tool, the saved password stays under **Security > Credentials**, marked "No guest in this tool", until a Super Admin deletes it. If a new guest is later created on the same VMID, the old guest's saved password is removed
 
 ### Permissions Required
 
@@ -217,7 +237,7 @@ The form is checked before anything is sent to Proxmox, and a rejected form keep
 - The root password and its confirmation must match
 - SSH public keys must be valid public keys, one per line
 
-Creating a guest is audit-logged as `guest_create`.
+Creating a guest is audit-logged as `guest_create`; the entry records whether a root password was saved, never the password.
 
 ## Adding Standalone Guests
 

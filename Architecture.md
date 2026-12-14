@@ -90,7 +90,7 @@ There are 25+ migrations covering fields like:
 | `Tag` | `tags` | Color-coded tags for access control |
 | `TagUnifiNetwork` | `tag_unifi_networks` | Links tags to UniFi network names |
 | `ProxmoxHost` | `proxmox_hosts` | PVE/PBS host connections |
-| `Credential` | `credentials` | Encrypted SSH credentials |
+| `Credential` | `credentials` | Encrypted SSH credentials and saved container root passwords |
 | `MaintenanceWindow` | `maintenance_windows` | Scheduled update windows |
 | `Guest` | `guests` | VMs and containers |
 | `UpdatePackage` | `update_packages` | Pending APT packages per guest |
@@ -160,6 +160,7 @@ Credentials (SSH passwords, private keys, API tokens) are encrypted using Fernet
 - **Thread safety:** The Fernet instance is cached at module level with double-checked locking
 - **Encrypt:** `credential_store.encrypt(plaintext) → base64 ciphertext`
 - **Decrypt:** `credential_store.decrypt(ciphertext) → plaintext`
+- **Read-back:** stored values are never returned to the browser, except a credential marked `revealable` (a saved container root password, linked from `guests.root_credential_id`). `core/root_passwords.py` is the only code that reveals one, and each reveal is audit-logged
 
 ## Settings System
 
